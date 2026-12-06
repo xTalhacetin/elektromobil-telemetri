@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include "telemetry.h"
 
 static float hiz = 0.0f;
@@ -15,9 +16,9 @@ static int hizlanma_sayac = 0;
 static int yavaslama_sayac = 0;
 static int rejen_sayac = 0;
 
-static float rastgele_deger(int min10, int max10)
+static float rastgele_deger(int min, int max)
 {
-    return (rand() % (max10 - min10 + 1) + min10) / 10.0f;
+    return (rand() % (max - min + 1) + min) / 10.0f;
 }
 
 static void sogumayi_sinirla()
@@ -58,7 +59,8 @@ void gaza_bas()
     hiz = hiz + artis;
     if (hiz > MAX_HIZ)
         hiz = MAX_HIZ;
-    if (hizlanma_sayac < MAX_KAYIT) { 
+
+    if (hizlanma_sayac < MAX_KAYIT) {
         hizlanma_kayitlari[hizlanma_sayac] = artis;
         hizlanma_sayac++;
     }
@@ -168,25 +170,24 @@ static float rejen_ortalamasi()
 
 static void istatistikleri_yazdir()
 {
-    printf("--- SÜRÜŞ İSTATİSTİKLERİ ---\n");
+    printf("------- SÜRÜŞ İSTATİSTİKLERİ -------\n");
     printf("Gaza Basma Sayısı: %d (Ortalama Artış: %.2f km/s)\n",
            hizlanma_sayac, hizlanma_ortalamasi());
     printf("Frene Basma Sayısı: %d (Ortalama Düşüş: %.2f km/s)\n",
            yavaslama_sayac, yavaslama_ortalamasi());
     printf("Rejeneratif Frenleme Sayısı: %d (Ortalama Düşüş: %.2f km/s)\n",
            rejen_sayac, rejen_ortalamasi());
-    printf("-----------------------\n");
+    printf("------------------------------------\n");
 }
 
 void telemetri_ve_istatistik_yazdir()
 {
-    printf("--- ANLIK TELEMETRİ ---\n");
+    printf("--------- ANLIK TELEMETRİ ----------\n");
     printf("Güncel Hız: %.1f km/s\n", hiz);
     printf("Batarya: %%%d\n", batarya);
     printf("Motor Sıcaklığı: %.1f °C\n", motor_sicakligi);
     printf("Batarya Sıcaklığı: %.1f °C\n", batarya_sicakligi);
-    printf("-----------------------\n");
-
+    printf("------------------------------------\n");
     istatistikleri_yazdir();
 }
 

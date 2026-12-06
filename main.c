@@ -3,9 +3,9 @@
 #include <time.h>
 #include "telemetry.h"
 
-int main()
-{
-    float batarya_sicakligi;
+int main() {
+
+   float batarya_sicakligi;
     int sarj;
     char kapi;
     int fren;
@@ -13,7 +13,7 @@ int main()
 
     srand(time(NULL));
 
-    printf("--- ELEKTROMOBİL GÜVENLİK KONTROLÜ ---\n");
+    printf("------- ELEKTROMOBİL GÜVENLİK KONTROLÜ -------\n");
     printf("Batarya Sıcaklığı (°C): ");
     scanf("%f", &batarya_sicakligi);
     printf("Şarj Yüzdesi (%%): ");
@@ -23,29 +23,33 @@ int main()
     printf("Fren Pedalı (1:Basılı, 0:Değil): ");
     scanf("%d", &fren);
 
-    if (batarya_sicakligi > 45.0f) {
-        printf("SONUÇ: HATA: Batarya çok sıcak!\n");
+    if (batarya_sicakligi < -100.0f || batarya_sicakligi > 200.0f) {
+        printf("[SONUÇ] HATA: Batarya çok soğuk veya çok sıcak!\n");
+        return 1;
+    }
+    if (batarya_sicakligi > 60.0f) {
+        printf("[SONUÇ] KRİTİK HATA: Motor Aşırı Isındı! Sürüş Engellendi.\n");
         return 1;
     }
     if (sarj < 10) {
-        printf("SONUÇ: HATA: Şarj yetersiz!\n");
+        printf("[SONUÇ] HATA: Şarj yetersiz!\n");
         return 1;
     }
     if (kapi == 'A' || kapi == 'a') {
-        printf("SONUÇ: HATA: Kapı açık!\n");
+        printf("[SONUÇ] HATA: Kapı açık!\n");
         return 1;
     }
     if (fren != 1) {
-        printf("SONUÇ: HATA: Fren pedalına basılmalı!\n");
+        printf("[SONUÇ] HATA: Fren pedalına basılmalı!\n");
         return 1;
     }
 
-    printf("SONUÇ: BAŞARILI: SİSTEM HAZIR. MOTOR BAŞLATILIYOR...\n");
+    printf("[SONUÇ] BAŞARILI: SİSTEM HAZIR. MOTOR BAŞLATILIYOR...\n");
 
     sistemi_kur(batarya_sicakligi, sarj);
 
     while (1) {
-        printf("\n--- TUFAN ELEKTROMOBİL SÜRÜŞ SİMÜLASYONU ---\n");
+        printf("\n------- TUFAN ELEKTROMOBİL SÜRÜŞ SİMÜLASYONU -------\n");
         printf("1. Gaza Bas\n");
         printf("2. Frene Bas\n");
         printf("3. Rejeneratif Frenleme Yap\n");
@@ -54,10 +58,9 @@ int main()
         printf("Seçiminiz: ");
 
         if (scanf("%d", &secim) != 1) {
-        printf("[HATA] Geçersiz giriş! Lütfen 1-5 arası bir sayı girin.\n");
+            printf("[HATA] Geçersiz giriş! Lütfen 1-5 arası bir sayı girin.\n");
             continue;
         }
-
         switch (secim) {
         case 1:
             gaza_bas();
