@@ -48,7 +48,7 @@ void gaza_bas()
 {
     float artis;
 
-    if (batarya < 2) {
+    if (batarya <= 1) {
         batarya = 0;
         printf("[UYARI] Batarya Tükendi! Araç hareket ettirilemiyor.\n");
         return;
@@ -131,4 +131,68 @@ void rejen_fren()
            dusus);
 
     isinmayi_kontrol_et();
+}
+
+static float hizlanma_ortalamasi()
+{
+    int i;
+    float toplam = 0.0f;
+    if (hizlanma_sayac == 0)
+        return 0.0f;
+    for (i = 0; i < hizlanma_sayac; i++)
+        toplam = toplam + hizlanma_kayitlari[i];
+    return toplam / hizlanma_sayac;
+}
+
+static float yavaslama_ortalamasi()
+{
+    int i;
+    float toplam = 0.0f;
+    if (yavaslama_sayac == 0)
+        return 0.0f;
+    for (i = 0; i < yavaslama_sayac; i++)
+        toplam = toplam + yavaslama_kayitlari[i];
+    return toplam / yavaslama_sayac;
+}
+
+static float rejen_ortalamasi()
+{
+    int i;
+    float toplam = 0.0f;
+    if (rejen_sayac == 0)
+        return 0.0f;
+    for (i = 0; i < rejen_sayac; i++)
+        toplam = toplam + rejen_kayitlari[i];
+    return toplam / rejen_sayac;
+}
+
+static void istatistikleri_yazdir()
+{
+    printf("--- SÜRÜŞ İSTATİSTİKLERİ ---\n");
+    printf("Gaza Basma Sayısı: %d (Ortalama Artış: %.2f km/s)\n",
+           hizlanma_sayac, hizlanma_ortalamasi());
+    printf("Frene Basma Sayısı: %d (Ortalama Düşüş: %.2f km/s)\n",
+           yavaslama_sayac, yavaslama_ortalamasi());
+    printf("Rejeneratif Frenleme Sayısı: %d (Ortalama Düşüş: %.2f km/s)\n",
+           rejen_sayac, rejen_ortalamasi());
+    printf("-----------------------\n");
+}
+
+void telemetri_ve_istatistik_yazdir()
+{
+    printf("--- ANLIK TELEMETRİ ---\n");
+    printf("Güncel Hız: %.1f km/s\n", hiz);
+    printf("Batarya: %%%d\n", batarya);
+    printf("Motor Sıcaklığı: %.1f °C\n", motor_sicakligi);
+    printf("Batarya Sıcaklığı: %.1f °C\n", batarya_sicakligi);
+    printf("-----------------------\n");
+
+    istatistikleri_yazdir();
+}
+
+void sistemi_kapat()
+{
+    printf("[BİLGİ] Sistem kapatılıyor... Son Sürüş İstatistikleri:\n");
+    istatistikleri_yazdir();
+    printf("[BİLGİ] Motor güvenli bir şekilde kapatıldı. İyi günler!\n");
 }
